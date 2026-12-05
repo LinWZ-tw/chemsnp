@@ -34,7 +34,7 @@ written at the time.
 | --- | --- |
 | `src/` | the analysis, numbered in run order, plus `common.py`, `model.py` and the two PowerShell drivers |
 | `src/analysis_plan.md` | the analysis plan and decision rule, as fixed before the full run |
-| `data/` | `functional_groups.json` only. The source data are third-party and are not redistributed here; see `data/README.md` |
+| `data/` | `functional_groups.json` only. The source data are third-party and are not redistributed here; see [Data](#data) below |
 | `results/v6/` | PRISM result tables |
 | `results/v6_gdsc/` | GDSC replication result tables |
 
@@ -82,10 +82,35 @@ fold with 200 shuffle refits takes about 45 seconds. The embedding and neural st
 
 ## Data
 
-No third-party data are redistributed in this repository. Every input is publicly available from its
-original source under that source's own terms, and `data/README.md` lists each one with the release used
-and how to obtain it. `data/functional_groups.json` is the one data file written for this project and is
-covered by this repository's licence.
+None of the source data are redistributed here. Each is public, and each carries its own terms, which in
+several cases forbid redistribution or require registration. Obtain each from its own source and place it
+as shown. Paths are relative to the repository root.
+
+| Input | Source | Release used | Placed at |
+| --- | --- | --- | --- |
+| Drug response | PRISM Repurposing secondary screen, via DepMap | 19Q4 secondary screen | `data/v6/` (see `src/01_prepare_data.py`) |
+| Drug response, replication | GDSC, fitted dose-response AUC | release 8.5, October 2023 | `data/GDSC/` |
+| SNP-array genotypes | COSMIC Cell Lines Project, complete genotypes | per cell line, `<cosmic_id>_complexGenotypes.csv.gz` | `data/COSMIC_genotypes/` |
+| Somatic mutations | DepMap, hotspot and damaging matrices | Public 24Q4 | `data/v6/Omics*24Q4.csv` |
+| Cell-line annotation | DepMap, lineage and identifiers | Public 24Q4 | `data/v6/` |
+
+COSMIC requires a registered account and its licence does not permit redistribution. DepMap and GDSC are
+released under their own open terms; check the version in force when you download.
+
+Pretrained checkpoints are pulled from Hugging Face at run time and are not stored here:
+
+- `ibm-research/biomed.dna.snp.modernbert.113m.v1` for SNP genotypes, used with the tokenizer released
+  alongside the checkpoint rather than the one bundled with the software library, for the reason given
+  under Known corrections below.
+- `ibm-research/MoLFormer-XL-both-10pct` for compound SMILES.
+
+`src/01_prepare_data.py` writes the derived matrices into `data/v6/`. Those are large, are fully
+reproducible from the sources above, and are deliberately not committed. The largest is the genotype
+dosage matrix at roughly 290 MB.
+
+The one data file written for this project is `data/functional_groups.json`: 63 functional groups with
+SMARTS patterns, used by `src/06_attribution.py` and `src/18_fg_interaction.py`. It is covered by this
+repository's licence rather than by any third-party terms.
 
 ## Known corrections
 
