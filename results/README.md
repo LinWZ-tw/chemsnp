@@ -22,6 +22,7 @@ the derived embeddings are reproducible from `src/` and are not stored here.
 | `v6_gdsc/nqo1_17aag.csv` | rs1800566 against 17-AAG in GDSC |
 | `v6_gdsc/power_simulation.csv` | the simulations that set the number of partitions |
 
-Outputs of the first, faulty embedding run are retained in the working project under
-`results/v6/invalid_snp_tokenizer_20261203/` and are deliberately not committed here. They should not be
-cited. See the correction note in the top-level README.
+`v6/invalid_snp_tokenizer_20261203/` holds the outputs of the first, faulty embedding run. They are
+committed on purpose, as evidence that the fault was caught and what it looked like, and they are
+superseded: do not cite them. Its `README.txt` states the fault. The 1 MB embedding array and the per-run
+dumps are excluded. See the correction note in the top-level README.

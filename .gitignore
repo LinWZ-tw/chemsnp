@@ -18,8 +18,10 @@ data/COSMIC_genotypes/
 results/**/runs/
 results/**/smoke/
 
-# never commit the superseded run
-results/**/invalid_snp_tokenizer_*/
+# the superseded run is committed deliberately, as evidence the fault was caught;
+# only its large array and per-run dumps are excluded
+results/**/invalid_snp_tokenizer_*/*.npy
+results/**/invalid_snp_tokenizer_*/runs/
 
 .DS_Store
 Thumbs.db

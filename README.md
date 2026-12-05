@@ -34,6 +34,7 @@ written at the time.
 | --- | --- |
 | `src/` | the analysis, numbered in run order, plus `common.py`, `model.py` and the two PowerShell drivers |
 | `src/analysis_plan.md` | the analysis plan and decision rule, as fixed before the full run |
+| `src/gdsc_plan.md` | the GDSC replication plan, as fixed before any real GDSC result was seen |
 | `data/` | `functional_groups.json` only. The source data are third-party and are not redistributed here; see [Data](#data) below |
 | `results/v6/` | PRISM result tables |
 | `results/v6_gdsc/` | GDSC replication result tables |
@@ -124,6 +125,10 @@ below chance with the checkpoint's own (5.23). The embedding was recomputed and 
 Unaffected baselines reproduced exactly. No version of the embedding met the decision rule. All results here
 use the corrected embedding; `13_corrected_rule.py` asserts that saved results reproduce to within 1e-9
 before computing anything new.
+
+The outputs of the first, faulty run are committed in `results/v6/invalid_snp_tokenizer_20261203/` so that
+the fault and its detection can be checked rather than taken on trust. They are superseded and should not
+be cited.
 
 ## Licence
 

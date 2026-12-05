@@ -1,0 +1,12 @@
+{
+ "complete": false,
+ "assay_sensitivity": true,
+ "verdict": "incomplete: some planned runs are missing, do not interpret",
+ "passing": [
+  {
+   "family": "ridge",
+   "set": "mutations",
+   "endpoint": "r_controls"
+  }
+ ]
+}
