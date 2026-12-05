@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# derived inputs: large and fully reproducible from src/ (see data/README.md)
+data/v6/
+data/GDSC/
+data/COSMIC_genotypes/
+*.npy
+*.npz
+*.h5ad
+*.gctx
+
+# model checkpoints and per-fold prediction dumps
+*.pt
+*.pth
+results/**/runs/
+results/**/smoke/
+
+# never commit the superseded run
+results/**/invalid_snp_tokenizer_*/
+
+.DS_Store
+Thumbs.db

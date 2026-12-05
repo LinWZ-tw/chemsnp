@@ -1,0 +1,12 @@
+{
+ "complete": true,
+ "assay_sensitivity": true,
+ "verdict": "SNP features add nothing detectable, although known mutation signal was detected",
+ "passing": [
+  {
+   "family": "ridge",
+   "set": "mutations",
+   "endpoint": "r_controls"
+  }
+ ]
+}

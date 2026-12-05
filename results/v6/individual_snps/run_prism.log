@@ -1,0 +1,16 @@
+fold 0: gain r_within -0.0049  r_controls -0.0763  17-AAG +0.0749  | NQO1 rank [3] k [10] | 712908 SNPs, k chosen {0: 222, 10: 122, 30: 113, 100: 112, 300: 295}, 130 s
+fold 1: gain r_within -0.0082  r_controls -0.0158  17-AAG +0.0778  | NQO1 rank [36] k [300] | 715896 SNPs, k chosen {0: 194, 10: 151, 30: 114, 100: 131, 300: 275}, 142 s
+fold 2: gain r_within -0.0080  r_controls -0.0481  17-AAG +nan  | NQO1 rank [] k [] | 714774 SNPs, k chosen {0: 192, 10: 157, 30: 121, 100: 121, 300: 275}, 139 s
+fold 3: gain r_within -0.0079  r_controls -0.0353  17-AAG +nan  | NQO1 rank [] k [] | 715715 SNPs, k chosen {0: 236, 10: 152, 30: 95, 100: 127, 300: 256}, 132 s
+fold 4: gain r_within -0.0115  r_controls -0.0310  17-AAG +0.1710  | NQO1 rank [17] k [30] | 714285 SNPs, k chosen {0: 221, 10: 144, 30: 123, 100: 128, 300: 249}, 153 s
+            model            
+r_within    ridge_tissue         0.0290
+            ridge_tissue+isnp    0.0209
+r_controls  ridge_tissue         0.2636
+            ridge_tissue+isnp    0.2223
+r_17aag     ridge_tissue         0.0866
+            ridge_tissue+isnp    0.1945
+  endpoint  folds   delta      lo      hi      p folds_better  p_holm  meets_size_and_holm
+  r_within      5 -0.0081 -0.0129 -0.0033 0.0094          0/5  0.0187                False
+r_controls      5 -0.0413 -0.0874  0.0048 0.0677          0/5  0.0677                False
+   r_17aag      3  0.1079 -0.0842  0.3000 0.1369          3/3     NaN                False

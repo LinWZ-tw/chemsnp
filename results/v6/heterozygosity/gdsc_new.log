@@ -1,0 +1,57 @@
+                                  0         1
+data                       gdsc_new  gdsc_new
+n                               630       630
+standardised                   True     False
+pc1_share                      0.79     0.952
+pc2_share                     0.187     0.046
+r2_pc1_het                    0.994     0.993
+r2_pc2_het                    0.001     0.002
+r2_pc3_het                    0.003     0.003
+variance_explained_by_het     0.785     0.945
+fold 0
+fold 1
+fold 2
+fold 3
+fold 4
+fold 5
+fold 6
+fold 7
+fold 8
+fold 9
+fold 10
+fold 11
+fold 12
+fold 13
+fold 14
+fold 15
+fold 16
+fold 17
+fold 18
+fold 19
+fold 20
+fold 21
+fold 22
+fold 23
+fold 24
+check against the main analysis: 75 scores, largest difference 5.6e-17
+                         r_within  r_controls
+model                                        
+tissue                     0.2975      0.4114
+tissue+het                 0.2984      0.4188
+tissue+snp_lm_fixed        0.2941      0.4193
+tissue+het+snp_lm_fixed    0.2922      0.4186
+tissue+mutations           0.3026      0.4911
+tissue+het+mutations       0.3037      0.4953
+                  model     versus   endpoint    gain      lo      hi      p folds_better
+             tissue+het     tissue   r_within  0.0009 -0.0050  0.0068 0.7469        14/25
+             tissue+het     tissue r_controls  0.0075 -0.0023  0.0172 0.1260        21/25
+    tissue+snp_lm_fixed     tissue   r_within -0.0034 -0.0102  0.0033 0.3033         8/25
+    tissue+snp_lm_fixed     tissue r_controls  0.0079 -0.0054  0.0212 0.2321        22/25
+    tissue+snp_lm_fixed tissue+het   r_within -0.0044 -0.0082 -0.0005 0.0275         1/25
+    tissue+snp_lm_fixed tissue+het r_controls  0.0004 -0.0076  0.0084 0.9153        15/25
+tissue+het+snp_lm_fixed tissue+het   r_within -0.0062 -0.0098 -0.0027 0.0012         0/25
+tissue+het+snp_lm_fixed tissue+het r_controls -0.0002 -0.0085  0.0081 0.9567        11/25
+       tissue+mutations     tissue   r_within  0.0051 -0.0021  0.0123 0.1592        22/25
+       tissue+mutations     tissue r_controls  0.0798  0.0437  0.1158 0.0001        25/25
+   tissue+het+mutations tissue+het   r_within  0.0052 -0.0009  0.0114 0.0909        22/25
+   tissue+het+mutations tissue+het r_controls  0.0764  0.0430  0.1099 0.0001        25/25

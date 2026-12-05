@@ -1,0 +1,151 @@
+fold 0 snp_native: 46 s
+fold 0 geno_pc: 50 s
+fold 0 mutations: 48 s
+fold 0 ploidy: 59 s
+partition 1 fold 0 done
+fold 1 snp_native: 54 s
+fold 1 geno_pc: 53 s
+fold 1 mutations: 59 s
+fold 1 ploidy: 62 s
+partition 1 fold 1 done
+fold 2 snp_native: 65 s
+fold 2 geno_pc: 65 s
+fold 2 mutations: 65 s
+fold 2 ploidy: 62 s
+partition 1 fold 2 done
+fold 3 snp_native: 71 s
+fold 3 geno_pc: 83 s
+fold 3 mutations: 64 s
+fold 3 ploidy: 65 s
+partition 1 fold 3 done
+fold 4 snp_native: 71 s
+fold 4 geno_pc: 84 s
+fold 4 mutations: 61 s
+fold 4 ploidy: 69 s
+partition 1 fold 4 done
+fold 0 snp_native: 77 s
+fold 0 geno_pc: 74 s
+fold 0 mutations: 90 s
+fold 0 ploidy: 94 s
+partition 2 fold 0 done
+fold 1 snp_native: 72 s
+fold 1 geno_pc: 75 s
+fold 1 mutations: 74 s
+fold 1 ploidy: 74 s
+partition 2 fold 1 done
+fold 2 snp_native: 75 s
+fold 2 geno_pc: 66 s
+fold 2 mutations: 74 s
+fold 2 ploidy: 74 s
+partition 2 fold 2 done
+fold 3 snp_native: 75 s
+fold 3 geno_pc: 75 s
+fold 3 mutations: 66 s
+fold 3 ploidy: 84 s
+partition 2 fold 3 done
+fold 4 snp_native: 74 s
+fold 4 geno_pc: 74 s
+fold 4 mutations: 80 s
+fold 4 ploidy: 75 s
+partition 2 fold 4 done
+fold 0 snp_native: 86 s
+fold 0 geno_pc: 76 s
+fold 0 mutations: 75 s
+fold 0 ploidy: 75 s
+partition 3 fold 0 done
+fold 1 snp_native: 87 s
+fold 1 geno_pc: 95 s
+fold 1 mutations: 76 s
+fold 1 ploidy: 74 s
+partition 3 fold 1 done
+fold 2 snp_native: 73 s
+fold 2 geno_pc: 82 s
+fold 2 mutations: 70 s
+fold 2 ploidy: 73 s
+partition 3 fold 2 done
+fold 3 snp_native: 75 s
+fold 3 geno_pc: 73 s
+fold 3 mutations: 72 s
+fold 3 ploidy: 68 s
+partition 3 fold 3 done
+fold 4 snp_native: 83 s
+fold 4 geno_pc: 77 s
+fold 4 mutations: 74 s
+fold 4 ploidy: 75 s
+partition 3 fold 4 done
+fold 0 snp_native: 76 s
+fold 0 geno_pc: 74 s
+fold 0 mutations: 73 s
+fold 0 ploidy: 72 s
+partition 4 fold 0 done
+fold 1 snp_native: 73 s
+fold 1 geno_pc: 76 s
+fold 1 mutations: 96 s
+fold 1 ploidy: 75 s
+partition 4 fold 1 done
+fold 2 snp_native: 75 s
+fold 2 geno_pc: 75 s
+fold 2 mutations: 67 s
+fold 2 ploidy: 85 s
+partition 4 fold 2 done
+fold 3 snp_native: 74 s
+fold 3 geno_pc: 80 s
+fold 3 mutations: 79 s
+fold 3 ploidy: 69 s
+partition 4 fold 3 done
+fold 4 snp_native: 74 s
+fold 4 geno_pc: 75 s
+fold 4 mutations: 84 s
+fold 4 ploidy: 73 s
+partition 4 fold 4 done
+  endpoint        set  folds   delta      lo     hi      p  p_holm  p_null  signal
+  r_within     ploidy     25 -0.0004 -0.0036 0.0027 0.7721     NaN  0.0299   False
+  r_within snp_native     25 -0.0025 -0.0055 0.0005 0.0994  0.4972  0.1144   False
+  r_within    geno_pc     25 -0.0014 -0.0033 0.0004 0.1222  0.4972  0.3781   False
+  r_within  mutations     25  0.0019 -0.0009 0.0047 0.1725  0.5176  0.0498   False
+r_controls     ploidy     25  0.0203 -0.0175 0.0580 0.2796     NaN  0.0050   False
+r_controls snp_native     25  0.0121 -0.0226 0.0467 0.4786  0.5285  0.0050   False
+r_controls    geno_pc     25 -0.0052 -0.0145 0.0042 0.2643  0.5285  0.2139   False
+r_controls  mutations     25  0.1061  0.0683 0.1439 0.0000  0.0000  0.0050    True
+       set  partition   endpoint   delta      lo      hi      p
+snp_native          0   r_within -0.0035 -0.0087  0.0017 0.1337
+snp_native          0 r_controls  0.0124 -0.0460  0.0708 0.5873
+snp_native          1   r_within -0.0012 -0.0065  0.0040 0.5511
+snp_native          1 r_controls  0.0209 -0.0379  0.0797 0.3790
+snp_native          2   r_within -0.0028 -0.0084  0.0028 0.2336
+snp_native          2 r_controls  0.0121 -0.0718  0.0959 0.7101
+snp_native          3   r_within -0.0035 -0.0053 -0.0017 0.0060
+snp_native          3 r_controls -0.0019 -0.0293  0.0254 0.8529
+snp_native          4   r_within -0.0013 -0.0059  0.0033 0.4826
+snp_native          4 r_controls  0.0170 -0.0323  0.0662 0.3931
+   geno_pc          0   r_within -0.0020 -0.0035 -0.0006 0.0164
+   geno_pc          0 r_controls -0.0082 -0.0185  0.0020 0.0899
+   geno_pc          1   r_within -0.0011 -0.0035  0.0012 0.2485
+   geno_pc          1 r_controls -0.0079 -0.0294  0.0137 0.3681
+   geno_pc          2   r_within -0.0012 -0.0047  0.0024 0.4063
+   geno_pc          2 r_controls  0.0000 -0.0158  0.0158 0.9963
+   geno_pc          3   r_within -0.0019 -0.0059  0.0020 0.2418
+   geno_pc          3 r_controls -0.0022 -0.0096  0.0052 0.4563
+   geno_pc          4   r_within -0.0009 -0.0043  0.0026 0.5231
+   geno_pc          4 r_controls -0.0076 -0.0210  0.0058 0.1899
+ mutations          0   r_within  0.0021 -0.0027  0.0068 0.2915
+ mutations          0 r_controls  0.0989  0.0431  0.1547 0.0079
+ mutations          1   r_within  0.0021 -0.0020  0.0063 0.2232
+ mutations          1 r_controls  0.1207  0.0323  0.2091 0.0193
+ mutations          2   r_within  0.0021 -0.0028  0.0069 0.3063
+ mutations          2 r_controls  0.1153  0.0438  0.1868 0.0110
+ mutations          3   r_within  0.0006 -0.0047  0.0060 0.7663
+ mutations          3 r_controls  0.0894  0.0680  0.1109 0.0003
+ mutations          4   r_within  0.0025 -0.0014  0.0065 0.1494
+ mutations          4 r_controls  0.1062  0.0571  0.1553 0.0039
+    ploidy          0   r_within -0.0005 -0.0047  0.0038 0.7647
+    ploidy          0 r_controls  0.0256 -0.0390  0.0902 0.3331
+    ploidy          1   r_within  0.0009 -0.0049  0.0067 0.6910
+    ploidy          1 r_controls  0.0212 -0.0424  0.0849 0.4067
+    ploidy          2   r_within -0.0026 -0.0079  0.0027 0.2509
+    ploidy          2 r_controls  0.0188 -0.0673  0.1050 0.5772
+    ploidy          3   r_within -0.0018 -0.0028 -0.0007 0.0115
+    ploidy          3 r_controls  0.0068 -0.0520  0.0656 0.7648
+    ploidy          4   r_within  0.0017 -0.0008  0.0042 0.1309
+    ploidy          4 r_controls  0.0288 -0.0107  0.0683 0.1126
+passing: [{'set': 'mutations', 'endpoint': 'r_controls'}]
