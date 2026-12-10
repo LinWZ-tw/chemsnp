@@ -28,7 +28,10 @@ committed on purpose, as evidence that the fault was caught and what it looked l
 superseded: do not cite them. Its `README.txt` states the fault. The 1 MB embedding array and the per-run
 dumps are excluded. See the correction note in the top-level README.
 
-The `status` column in `v6/tests.csv`, and the warning at the top of `v6/report.md`, were added by hand
-after the run to mark which rows the tokenizer correction supersedes. They are not written by
-`05_report.py`, and rerunning it removes them. No other field of either file was changed, and
-`13_corrected_rule.py` still reads `v6/tests.csv` by column name, so the extra column does not affect it.
+The `status` column in `v6/tests.csv`, `v6_gdsc/new/tests.csv` and `v6_gdsc/all/tests.csv`, and the warning
+at the top of `v6/report.md`, were added by hand after the run to mark which rows the tokenizer correction
+supersedes. They are not written by `05_report.py` or `07_gdsc.py`, and rerunning either removes them. No
+other field of any of those files was changed, and `13_corrected_rule.py` still reads each `tests.csv` by
+column name, so the extra column does not affect its check that the saved tests are reproduced. In the GDSC
+tables the status text gives the full repository path of the corrected file, because `corrected/` has a
+further level there.
