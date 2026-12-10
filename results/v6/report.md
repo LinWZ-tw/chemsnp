@@ -1,5 +1,14 @@
 # v6 results
 
+> **Part of this file is superseded.** Every row labelled `snp_lm_fixed` or `snp_lm_old` below was
+> computed from the SNP embedding built with the wrong tokenizer. Those numbers are not the reported
+> ones and must not be cited. The reported SNP-embedding results are in `corrected/`, under the arm
+> name `snp_native`. `corrected/tests.csv` also supersedes the Holm-adjusted p-values of every other
+> arm in this file, because the adjustment is computed across the whole family of comparisons and the
+> family changed. Everything else here is current: the mean baselines, the tissue-only ridge,
+> mutations, genotype principal components, ploidy, and the warm, cold-drug and cold-cold tables.
+> See "Known corrections" in the top-level README.
+
 **Verdict:** SNP features add nothing detectable, although known mutation signal was detected
 
 Mean ± SD over folds (neural arms averaged over seeds first). `r_within` is the correlation across cell lines within a compound and dose; a constant prediction scores 0. `r_controls` is the same for drugs with a known genetic determinant.

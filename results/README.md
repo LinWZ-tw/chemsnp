@@ -26,3 +26,8 @@ the derived embeddings are reproducible from `src/` and are not stored here.
 committed on purpose, as evidence that the fault was caught and what it looked like, and they are
 superseded: do not cite them. Its `README.txt` states the fault. The 1 MB embedding array and the per-run
 dumps are excluded. See the correction note in the top-level README.
+
+The `status` column in `v6/tests.csv`, and the warning at the top of `v6/report.md`, were added by hand
+after the run to mark which rows the tokenizer correction supersedes. They are not written by
+`05_report.py`, and rerunning it removes them. No other field of either file was changed, and
+`13_corrected_rule.py` still reads `v6/tests.csv` by column name, so the extra column does not affect it.
