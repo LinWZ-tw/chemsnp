@@ -14,6 +14,9 @@ top of tissue plus heterozygosity changes correlation by at most 0.007. Second, 
 seen during training, a genomic vector acts as a line identifier: real and shuffled genotypes both reach an
 all-drug correlation of 0.268 against 0.077 for tissue alone, and the advantage disappears on unseen lines.
 
+This is the only README in the repository. Every committed file is listed either under
+[The code](#the-code) or under [Results](#results).
+
 ## The decision rule
 
 The rule was fixed before the full run and is enforced in code (`src/05_report.py`, function `decide`),
@@ -32,32 +35,52 @@ written at the time.
 
 | Path | Contents |
 | --- | --- |
-| `src/` | the analysis, numbered in run order, plus `common.py`, `model.py` and the two PowerShell drivers |
-| `src/analysis_plan.md` | the analysis plan and decision rule, as fixed before the full run |
-| `src/gdsc_plan.md` | the GDSC replication plan, as fixed before any real GDSC result was seen |
-| `data/` | `functional_groups.json` only. The source data are third-party and are not redistributed here; see [Data](#data) below |
+| `src/` | the whole analysis: numbered steps in run order, plus shared code, the drivers, the tests and the plans |
+| `data/functional_groups.json` | the one data file written for this project. The source data are third-party and are not redistributed here; see [Data](#data) |
 | `results/v6/` | PRISM result tables |
 | `results/v6_gdsc/` | GDSC replication result tables |
+| `results/result_gdsc_drug_mean.md` | one exploratory result that belongs to neither analysis |
 
-Scripts run in numeric order. `src/run_all.ps1` runs the PRISM analysis end to end and `src/run_gdsc.ps1`
-the replication; both skip completed steps, so they are safe to stop and restart.
+## The code
 
-| Script | Purpose |
+A number means the file is a step in the run order, and the steps run in numeric order.
+`src/run_all.ps1` runs the PRISM analysis end to end (steps 00 to 05) and `src/run_gdsc.ps1` the
+replication; both skip completed steps, so they are safe to stop and restart. Steps 06 onward are run by
+hand, one at a time, as the manuscript describes.
+
+| Step | Purpose |
 | --- | --- |
 | `00_positive_controls.py` | known mutation-drug associations, the data-alignment check |
 | `01_prepare_data.py` | genotype coding, relationship matrix, donor grouping, response matrix |
 | `02_embed.py` | SNP and compound embeddings |
 | `03_baselines.py` | mean baselines and kernel ridge, with the within-tissue shuffle |
-| `04_train.py`, `model.py` | the neural model |
+| `04_train.py` | the neural model, defined in `model.py` |
 | `05_report.py` | tests, Holm adjustment and the decision gate |
 | `06_attribution.py` | functional-group attribution. Gated: it refuses to run unless a neural arm passes |
-| `07_gdsc.py`, `gdsc_power.py` | the GDSC replication and the simulations that set the number of partitions |
+| `07_gdsc.py` | the GDSC replication; the number of partitions comes from `gdsc_power.py` |
 | `08_clusters.py`, `09_within_tissue.py`, `10_heterozygosity.py` | exploratory analyses of where the signal is not |
 | `11_tokenizer_check.py` to `14_corrected_report.py` | the tokenizer correction and the reruns it required |
 | `15_nqo1_prism.py` | rs1800566 against tanespimycin in PRISM |
 | `16_prism_partitions.py` | the PRISM analysis over five further divisions into folds |
 | `17_individual_snps.py` | per-compound selection of individual SNPs |
 | `18_fg_interaction.py` | whether the SNP gain depends on compound chemistry, and NQO1 against quinones as a class |
+| `19_gdsc_drug_mean.py` | exploratory: how much of the GDSC response needs no cell-line information at all |
+
+The files without a number are not further analyses and hold no place in the run order. They are the code
+the numbered steps import, the drivers that call them, the tests, the two figure and document scripts, and
+the plans as written before the run.
+
+| File | Purpose |
+| --- | --- |
+| `common.py` | splits, features, metrics and paths, imported by every step. `V6_DATA` and `V6_OUT` redirect its input and output folders, which is how the replication keeps its results apart |
+| `model.py` | the token-fusion network trained by `04_train.py` |
+| `run_all.ps1`, `run_gdsc.ps1` | the two drivers, with the conda environments set at the top |
+| `test_v6.py` | unit tests for the faults found in the earlier pipeline. Run by `run_all.ps1`, or on its own with `pytest test_v6.py` |
+| `gdsc_power.py` | the simulations, on scrambled responses only, that set the number of repeated partitions used by `07_gdsc.py` |
+| `fig_splits.py` | draws the figure of the data splits, with the counts read from the real splits |
+| `export_docx.py` | built an earlier draft of the manuscript from Markdown, and also renders the model diagram. It is kept for provenance; the current manuscript is edited as a Word document and no result depends on this file |
+| `analysis_plan.md` | the analysis plan and decision rule, as fixed before the full run |
+| `gdsc_plan.md` | the GDSC replication plan, as fixed before any real GDSC result was seen |
 
 ## Reproducing
 
@@ -76,10 +99,76 @@ powershell -ExecutionPolicy Bypass -File src/run_all.ps1     # PRISM
 powershell -ExecutionPolicy Bypass -File src/run_gdsc.ps1    # GDSC replication
 ```
 
-`src/test_v6.py` holds the unit tests and runs as part of `run_all.ps1`.
-
 The ridge analyses are CPU-bound and fast: one fold of the cold-cell comparison takes under a second, and a
 fold with 200 shuffle refits takes about 45 seconds. The embedding and neural steps need a GPU.
+
+## Results
+
+Only the tables that back the manuscript are committed. Model checkpoints, per-fold prediction arrays and
+the derived embeddings are reproducible from `src/` and are not stored here.
+
+| Path | Contents |
+| --- | --- |
+| `v6/report.md` | all PRISM tables as generated |
+| `v6/tests.csv` | every model comparison: gain, confidence interval, Holm-adjusted p, shuffle p, verdict |
+| `v6/per_fold.csv` | per-fold scores for every model and regime |
+| `v6/baselines.csv` | mean baselines and the tissue-only ridge |
+| `v6/ridge_null.csv` | the within-tissue genotype shuffle, 200 refits, which is condition 3 of the rule |
+| `v6/positive_controls.csv` | known mutation-drug associations |
+| `v6/gate.json` | the decision gate's verdict and which arms passed |
+| `v6/corrected/` | results recomputed with the checkpoint's own tokenizer; these supersede the originals |
+| `v6/heterozygosity/` | variance decomposition of the embedding, and gains over tissue plus heterozygosity |
+| `v6/partitions/` | the PRISM analysis over five divisions into folds (25 folds) |
+| `v6/individual_snps/` | per-compound selection of individual SNPs |
+| `v6/fg_interaction/` | functional-group screen and the NQO1 against quinones test |
+| `v6/nqo1_tanespimycin.csv` | rs1800566 against tanespimycin in PRISM, by dose |
+| `v6/genomic_gain.png`, `v6/data_splits.png`, `v6/neural_model.png` | the manuscript figures, from `05_report.py`, `fig_splits.py` and `export_docx.py` |
+| `v6_gdsc/new/` | the primary replication, 630 lines not in PRISM and sharing no donor with it |
+| `v6_gdsc/all/` | the secondary replication, all 971 lines |
+| `v6_gdsc/corrected/new/`, `v6_gdsc/corrected/all/` | both replications recomputed with the checkpoint's own tokenizer; these supersede the two above |
+| `v6_gdsc/individual_snps/` | per-compound selection of individual SNPs in the new GDSC lines |
+| `v6_gdsc/nqo1_17aag.csv` | rs1800566 against 17-AAG in GDSC |
+| `v6_gdsc/power_simulation.csv` | the simulations that set the number of partitions |
+| `result_gdsc_drug_mean.md` | exploratory: a treatment-mean baseline on GDSC log IC50, with no cell-line information |
+
+### The exploratory GDSC baseline
+
+`results/result_gdsc_drug_mean.md` is written by `src/19_gdsc_drug_mean.py` and stands outside the
+decision rule. Each held-out log IC50 is predicted by the mean log IC50 of its own treatment, computed on
+training rows only, so the model knows which drug was given in which screen and nothing about the cell
+line. The response is `LN_IC50` of release 8.5, a positive affine transform of log10(IC50 in M), so
+Pearson r and R2 are comparable to figures published on that scale. That baseline reaches a pooled r of
+0.852 and an R2 of 0.726 over 978 lines and 697 treatments, and stays between 0.847 and 0.855 across each
+screen alone, drugs pooled across screens, a 608 by 111 submatrix and three fold seeds.
+
+Eight-fold cross-validation over individual values and over whole cell lines give the same figure to three
+decimals, which is the content of the comparison rather than a coincidence: the predictor ignores cell
+lines, so grouping the folds by cell line cannot change it. A pooled correlation across drugs sits close to
+the square root of the between-drug variance share, here 0.727, whether or not the model uses the cell line
+at all. A within-treatment correlation is undefined for this baseline, because the prediction is constant
+within each treatment, which is why the manuscript measures within each drug and dose.
+
+The manuscript's own minimum baseline, a mean by drug and dose, reaches a pooled correlation of 0.877 in
+PRISM. That figure is on LFC and carries a dose axis which the published GDSC response does not, so it
+cannot be set against pooled figures reported on GDSC log IC50. This file supplies the comparable quantity
+on the GDSC scale.
+
+### The superseded run
+
+`v6/invalid_snp_tokenizer_20261203/` holds the outputs of the first, faulty embedding run. They are
+committed on purpose, as evidence that the fault was caught and what it looked like, and they are
+superseded: do not cite them. The `SUPERSEDED.txt` in that folder states the fault. The 1 MB embedding
+array and the per-run dumps are excluded. See [Known corrections](#known-corrections) below.
+
+### Fields added by hand
+
+The `status` column in `v6/tests.csv`, `v6_gdsc/new/tests.csv` and `v6_gdsc/all/tests.csv`, and the warning
+at the top of `v6/report.md`, were added by hand after the run to mark which rows the tokenizer correction
+supersedes. They are not written by `05_report.py` or `07_gdsc.py`, and rerunning either removes them. No
+other field of any of those files was changed, and `13_corrected_rule.py` still reads each `tests.csv` by
+column name, so the extra column does not affect its check that the saved tests are reproduced. In the GDSC
+tables the status text gives the full repository path of the corrected file, because `corrected/` has a
+further level there.
 
 ## Data
 
@@ -125,10 +214,6 @@ below chance with the checkpoint's own (5.23). The embedding was recomputed and 
 Unaffected baselines reproduced exactly. No version of the embedding met the decision rule. All results here
 use the corrected embedding; `13_corrected_rule.py` asserts that saved results reproduce to within 1e-9
 before computing anything new.
-
-The outputs of the first, faulty run are committed in `results/v6/invalid_snp_tokenizer_20261203/` so that
-the fault and its detection can be checked rather than taken on trust. They are superseded and should not
-be cited.
 
 ## Licence
 

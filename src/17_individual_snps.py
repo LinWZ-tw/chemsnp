@@ -42,7 +42,8 @@ from common import (DATA, N_FOLDS, OUT, _group_folds, atomic_write, control_colu
 base, rep = importlib.import_module("03_baselines"), importlib.import_module("05_report")
 KS, KMAX, CHUNK = (10, 30, 100, 300), 300, 20_000
 NQO1_PROBE, DEV = "SNP_A-2252005", "cuda"
-DEST = OUT / "individual_snps" / (A.which if A.which != "prism" else "") / ("smoke" if A.smoke else "")
+# OUT is already results/v6 or results/v6_gdsc, set from A.which above, so the screen needs no further level
+DEST = OUT / "individual_snps" / ("smoke" if A.smoke else "")
 
 
 # ---------------------------------------------------------------- data and folds
