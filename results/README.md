@@ -21,6 +21,7 @@ the derived embeddings are reproducible from `src/` and are not stored here.
 | `v6_gdsc/all/` | the secondary replication, all 971 lines |
 | `v6_gdsc/nqo1_17aag.csv` | rs1800566 against 17-AAG in GDSC |
 | `v6_gdsc/power_simulation.csv` | the simulations that set the number of partitions |
+| `gdsc_drug_mean/` | exploratory: a treatment-mean baseline on GDSC log IC50, with no cell-line information |
 
 `v6/invalid_snp_tokenizer_20261203/` holds the outputs of the first, faulty embedding run. They are
 committed on purpose, as evidence that the fault was caught and what it looked like, and they are

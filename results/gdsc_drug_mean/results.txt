@@ -1,0 +1,35 @@
+Treatment-mean baseline on GDSC log IC50: no cell-line information. Exploratory.
+Ranges are over 3 fold seeds, 8 folds each.
+
+=== release 8.5, one treatment per drug and screen (primary)
+    978 lines, 697 treatments, 575197 values, fill 84.4%, SD 2.691 (1.169 in log10 units)
+    between-treatment variance share 0.727, square root 0.853
+    cell-random     r 0.852-0.852   R2 0.726-0.726   RMSE(log10) 0.612-0.612
+    grouped by line r 0.852-0.852   R2 0.726-0.726   RMSE(log10) 0.611-0.611
+
+=== release 8.5, drugs pooled across the two screens
+    978 lines, 621 treatments, 517309 values, fill 85.2%, SD 2.671 (1.160 in log10 units)
+    between-treatment variance share 0.731, square root 0.855
+    cell-random     r 0.855-0.855   R2 0.731-0.731   RMSE(log10) 0.602-0.602
+    grouped by line r 0.855-0.855   R2 0.731-0.731   RMSE(log10) 0.602-0.602
+
+=== GDSC1 only
+    970 lines, 402 treatments, 333161 values, fill 85.4%, SD 2.593 (1.126 in log10 units)
+    between-treatment variance share 0.725, square root 0.851
+    cell-random     r 0.851-0.851   R2 0.724-0.724   RMSE(log10) 0.591-0.591
+    grouped by line r 0.851-0.851   R2 0.724-0.724   RMSE(log10) 0.591-0.592
+
+=== GDSC2 only
+    969 lines, 295 treatments, 242036 values, fill 84.7%, SD 2.762 (1.200 in log10 units)
+    between-treatment variance share 0.718, square root 0.847
+    cell-random     r 0.847-0.847   R2 0.717-0.717   RMSE(log10) 0.638-0.638
+    grouped by line r 0.847-0.847   R2 0.717-0.717   RMSE(log10) 0.638-0.638
+
+=== 608 lines by 111 treatments, the 2013 matrix shape only
+    608 lines, 111 treatments, 67488 values, fill 100.0%, SD 2.775 (1.205 in log10 units)
+    between-treatment variance share 0.717, square root 0.847
+    cell-random     r 0.846-0.846   R2 0.716-0.716   RMSE(log10) 0.643-0.643
+    grouped by line r 0.846-0.846   R2 0.716-0.716   RMSE(log10) 0.642-0.643
+
+A within-treatment correlation is undefined for this baseline: the prediction is constant for each
+treatment. That is the measure which separates it from a model that uses the cell line.
