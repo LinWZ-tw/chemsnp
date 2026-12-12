@@ -45,9 +45,13 @@ written at the time.
 ## The code
 
 A number means the file is a step in the run order, and the steps run in numeric order.
-`src/run_all.ps1` runs the PRISM analysis end to end (steps 00 to 05) and `src/run_gdsc.ps1` the
-replication; both skip completed steps, so they are safe to stop and restart. Steps 06 onward are run by
-hand, one at a time, as the manuscript describes.
+`src/run_all.ps1` runs the PRISM analysis end to end and `src/run_gdsc.ps1` the replication; both skip
+completed steps, so they are safe to stop and restart. Each driver ends with the corrected SNP embedding
+(step 12) and the corrected decision rule (step 13); `14_corrected_report.py` is run once after both and
+writes the reported tables and figures. The embedding built by `02_embed.py snps` is kept in both drivers,
+because `07_gdsc.py` seeds the new GDSC lines from it and `13_corrected_rule.py` checks the saved tables
+against it before computing anything new. The other steps from 06 onward are run by hand, one at a time,
+as the manuscript describes.
 
 | Step | Purpose |
 | --- | --- |
@@ -60,7 +64,10 @@ hand, one at a time, as the manuscript describes.
 | `06_attribution.py` | functional-group attribution. Gated: it refuses to run unless a neural arm passes |
 | `07_gdsc.py` | the GDSC replication; the number of partitions comes from `gdsc_power.py` |
 | `08_clusters.py`, `09_within_tissue.py`, `10_heterozygosity.py` | exploratory analyses of where the signal is not |
-| `11_tokenizer_check.py` to `14_corrected_report.py` | the tokenizer correction and the reruns it required |
+| `11_tokenizer_check.py` | which of the two tokenizers belongs to the checkpoint, by masked-token loss on hg38 |
+| `12_embed_encodings.py` | the SNP embedding with the checkpoint's own tokenizer, in three heterozygous encodings. Run by both drivers |
+| `13_corrected_rule.py` | the unchanged decision rule on that embedding, ridge. Run by both drivers |
+| `14_corrected_report.py` | the reported tables, gate and Figures 3 and 4. Run once, after both drivers |
 | `15_nqo1_prism.py` | rs1800566 against tanespimycin in PRISM |
 | `16_prism_partitions.py` | the PRISM analysis over five further divisions into folds |
 | `17_individual_snps.py` | per-compound selection of individual SNPs |
@@ -98,7 +105,12 @@ scikit-learn 1.8.0, rdkit 2026.03.2, PyTorch 2.15.0.
 ```powershell
 powershell -ExecutionPolicy Bypass -File src/run_all.ps1     # PRISM
 powershell -ExecutionPolicy Bypass -File src/run_gdsc.ps1    # GDSC replication
+python src/14_corrected_report.py                            # the reported tables and figures
 ```
+
+The third command needs both drivers to have finished, because it tests PRISM and GDSC in one pass. It
+writes `results/v6/corrected/` and `results/v6_gdsc/corrected/`, and leaves the tables written by
+`05_report.py` and `07_gdsc.py` unchanged.
 
 The ridge analyses are CPU-bound and fast: one fold of the cold-cell comparison takes under a second, and a
 fold with 200 shuffle refits takes about 45 seconds. The embedding and neural steps need a GPU.
@@ -117,16 +129,17 @@ the derived embeddings are reproducible from `src/` and are not stored here.
 | `v6/ridge_null.csv` | the within-tissue genotype shuffle, 200 refits, which is condition 3 of the rule |
 | `v6/positive_controls.csv` | known mutation-drug associations |
 | `v6/gate.json` | the decision gate's verdict and which arms passed |
-| `v6/corrected/` | results recomputed with the checkpoint's own tokenizer; these supersede the originals |
+| `v6/corrected/` | results recomputed with the checkpoint's own tokenizer; these supersede the originals. `tests.csv`, `per_fold.csv` and `gate.json` are the reported PRISM result, and `genomic_gain.png` is manuscript Figure 3, with the same plot as `.pdf` beside it |
 | `v6/heterozygosity/` | variance decomposition of the embedding, and gains over tissue plus heterozygosity |
 | `v6/partitions/` | the PRISM analysis over five divisions into folds (25 folds) |
 | `v6/individual_snps/` | per-compound selection of individual SNPs |
 | `v6/fg_interaction/` | functional-group screen and the NQO1 against quinones test |
 | `v6/nqo1_tanespimycin.csv` | rs1800566 against tanespimycin in PRISM, by dose |
-| `v6/genomic_gain.png`, `v6/data_splits.png`, `v6/neural_model.png` | the manuscript figures, from `05_report.py`, `fig_splits.py` and `export_docx.py` |
+| `v6/data_splits.png`, `v6/neural_model.png` | manuscript Figures 2 and 1, from `fig_splits.py` and `export_docx.py` |
+| `v6/genomic_gain.png` | the gain plot as `05_report.py` draws it, over the arms of that table. Superseded: it shows `snp_lm_fixed` and `snp_lm_old`, and is not a manuscript figure |
 | `v6_gdsc/new/` | the primary replication, 630 lines not in PRISM and sharing no donor with it |
 | `v6_gdsc/all/` | the secondary replication, all 971 lines |
-| `v6_gdsc/corrected/new/`, `v6_gdsc/corrected/all/` | both replications recomputed with the checkpoint's own tokenizer; these supersede the two above |
+| `v6_gdsc/corrected/new/`, `v6_gdsc/corrected/all/` | both replications recomputed with the checkpoint's own tokenizer; these supersede the two above. `corrected/new/genomic_gain.png` is manuscript Figure 4, with the same plot as `.pdf` beside it |
 | `v6_gdsc/individual_snps/` | per-compound selection of individual SNPs in the new GDSC lines |
 | `v6_gdsc/nqo1_17aag.csv` | rs1800566 against 17-AAG in GDSC |
 | `v6_gdsc/power_simulation.csv` | the simulations that set the number of partitions |
@@ -215,6 +228,13 @@ below chance with the checkpoint's own (5.23). The embedding was recomputed and 
 Unaffected baselines reproduced exactly. No version of the embedding met the decision rule. All results here
 use the corrected embedding; `13_corrected_rule.py` asserts that saved results reproduce to within 1e-9
 before computing anything new.
+
+Both drivers now end with the corrected steps, so a run from scratch produces the reported results. The
+superseded embedding is still built along the way, because it is what `13_corrected_rule.py` reproduces
+the saved tables from and what `07_gdsc.py` seeds the new GDSC lines with; it is an input to the check,
+not a reported result. Two exploratory scripts that are outside the drivers, `08_clusters.py` and
+`09_within_tissue.py`, still read that embedding and have no committed output; nothing in the manuscript
+rests on them.
 
 ## Licence
 

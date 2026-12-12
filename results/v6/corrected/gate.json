@@ -1,0 +1,12 @@
+{
+ "complete": true,
+ "snp_signal": false,
+ "assay_sensitivity": true,
+ "passing": [
+  {
+   "family": "ridge",
+   "set": "mutations",
+   "endpoint": "r_controls"
+  }
+ ]
+}
