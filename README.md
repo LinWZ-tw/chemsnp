@@ -49,9 +49,9 @@ A number means the file is a step in the run order, and the steps run in numeric
 completed steps, so they are safe to stop and restart. Each driver ends with the corrected SNP embedding
 (step 12) and the corrected decision rule (step 13); `14_corrected_report.py` is run once after both and
 writes the reported tables and figures. The embedding built by `02_embed.py snps` is kept in both drivers,
-because `07_gdsc.py` seeds the new GDSC lines from it and `13_corrected_rule.py` checks the saved tables
-against it before computing anything new. The other steps from 06 onward are run by hand, one at a time,
-as the manuscript describes.
+because `07_gdsc.py` reuses it for the GDSC lines that are also in PRISM and `13_corrected_rule.py`
+checks the saved tables against it before computing anything new. The other steps from 06 onward are
+run by hand, one at a time, as the manuscript describes.
 
 | Step | Purpose |
 | --- | --- |
@@ -218,23 +218,31 @@ repository's licence rather than by any third-party terms.
 
 ## Known corrections
 
-Two software faults affected the SNP embedding and each was followed by a partial rerun. In the first full
-run a library incompatibility made the tokenizer collapse every sequence segment to a single unknown token,
-so the embedding was identical for every cell line; this was caught because real and shuffled genotypes gave
-identical results. A later check found that the embedding still used the tokenizer shipped with the software
-library rather than the one released with the checkpoint. Only 24 of 4,096 token identifiers agreed, and on
-the human reference genome the masked-token loss was at chance with the library tokenizer (8.31) and well
-below chance with the checkpoint's own (5.23). The embedding was recomputed and the affected models refit.
-Unaffected baselines reproduced exactly. No version of the embedding met the decision rule. All results here
-use the corrected embedding; `13_corrected_rule.py` asserts that saved results reproduce to within 1e-9
-before computing anything new.
+Two software faults affected the SNP embedding and nothing else. Each was caught by a check in the
+pipeline, and each was followed by a partial rerun. In the first full run a library incompatibility made
+the tokenizer collapse every sequence segment to a single unknown token, so the embedding was identical
+for every cell line; real and shuffled genotypes then gave identical results, which is how it was found.
+A later check, `11_tokenizer_check.py`, found that the embedding still used the tokenizer shipped with
+the software library rather than the one released with the checkpoint: 24 of 4,096 token identifiers
+agreed, and on the human reference genome the masked-token loss was at chance with the library tokenizer
+(8.31) and well below chance with the checkpoint's own (5.23). The embedding was recomputed, and the
+ridge models in both screens and the 30 neural runs that use it were repeated, with the rule, folds,
+seeds and model settings unchanged. The unaffected baselines reproduced exactly. No version of the
+embedding met the decision rule, before or after.
 
-Both drivers now end with the corrected steps, so a run from scratch produces the reported results. The
-superseded embedding is still built along the way, because it is what `13_corrected_rule.py` reproduces
-the saved tables from and what `07_gdsc.py` seeds the new GDSC lines with; it is an input to the check,
-not a reported result. Two exploratory scripts that are outside the drivers, `08_clusters.py` and
-`09_within_tissue.py`, still read that embedding and have no committed output; nothing in the manuscript
-rests on them.
+Every SNP-embedding result in the manuscript comes from `results/v6/corrected/` and
+`results/v6_gdsc/corrected/`, under the arm name `snp_native`. The superseded numbers are kept on
+purpose. `results/v6/invalid_snp_tokenizer_20261203/` holds the first run, and `snp_lm_fixed` and
+`snp_lm_old` remain in the primary tables, marked in their `status` column; so are the Holm-adjusted
+p-values of every other arm in those tables, because the family of comparisons changed when the SNP arm
+did.
+
+Both drivers still build the superseded embedding with `02_embed.py snps`, as an input to a check rather
+than as a reported result. `13_corrected_rule.py` reproduces the saved tables from it to within 1e-9
+before computing anything new, and `07_gdsc.py` reuses it for the GDSC lines that are also in PRISM, so
+that only the new ones are embedded again. Two exploratory scripts outside the drivers, `08_clusters.py`
+and `09_within_tissue.py`, also read it; neither has a committed output and no reported result rests on
+them.
 
 ## Licence
 

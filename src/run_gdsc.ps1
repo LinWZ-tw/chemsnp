@@ -1,7 +1,7 @@
 # GDSC replication. Safe to stop and rerun: finished embeddings and folds are kept.
 # Run after run_all.ps1, which this step reuses the PRISM embedding from. The reported SNP results are
-# the corrected ones (step 13); the arm built by 02_embed.py is kept because 07_gdsc.py seeds the new
-# lines from it and 13_corrected_rule.py checks the saved tables against it.
+# the corrected ones (step 13); the arm built by 02_embed.py is kept because 07_gdsc.py reuses it for the
+# lines that are also in PRISM and 13_corrected_rule.py checks the saved tables against it.
 # Usage: powershell -ExecutionPolicy Bypass -File run_gdsc.ps1
 $conda = "$env:USERPROFILE\miniconda3"
 $base  = "$conda\python.exe"                    # CPU steps
