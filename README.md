@@ -40,6 +40,7 @@ written at the time.
 | `results/v6/` | PRISM result tables |
 | `results/v6_gdsc/` | GDSC replication result tables |
 | `results/result_gdsc_drug_mean.md` | one exploratory result that belongs to neither analysis |
+| `LICENSE` | the MIT licence this repository is released under |
 
 ## The code
 
@@ -217,8 +218,10 @@ before computing anything new.
 
 ## Licence
 
-Not yet chosen. Until a licence file is added, default copyright applies and others have no permission to
-reuse this code. Add one before making the repository public.
+MIT, in `LICENSE`. The scripts, the committed result tables and `data/functional_groups.json` are all
+covered by it, so they may be reused, modified and redistributed provided the copyright notice is kept.
+No source data are redistributed here, and nothing in this licence extends to the PRISM, GDSC, COSMIC or
+DepMap data or to the pretrained checkpoints, each of which carries its own terms; see [Data](#data).
 
 ## Citation
 
